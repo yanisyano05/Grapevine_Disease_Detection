@@ -25,9 +25,9 @@ human can audit usage and ban bad actors from a web dashboard.
 | **Android** | ✅ Working end-to-end on device (Samsung S23 validated). Native CMake build passes (~15 min), TFLite inference ~40 ms, scan-to-admin sync OK, ban handling OK, offline mode OK. |
 | **Android EAS Build** | ✅ Builds on Linux runners. The Windows-only `withCmakeFix` plugin auto-disables on `process.platform !== 'win32'` so it doesn't break cloud builds. |
 | **iOS** | ⚠️ Untested. Code is cross-platform (Expo + React Native) and `app.json` has the iOS permissions, but no `expo run:ios` or EAS iOS build has been done. Needs an Apple Developer account ($99/yr) for device testing. |
-| **Web** | ⛔ Not supported (uses native modules: TFLite, SecureStore, Camera). |
+| **Web** | ⛔ Not on `master` — native modules (TFLite, SecureStore, Camera) don't run in a browser. A **PWA export is in progress on branch `feat/pwa-web-export`** (8 commits, unmerged): web build hides the Map tab, stubs MapView, and runs inference server-side through `/api/mobile/predict` instead of the bundled TFLite model. |
 
-Last validated: **2026-05-01**.
+Last validated: **2026-05-01** on Android. The table above describes `master`; see the branch list for work in flight.
 
 ---
 
